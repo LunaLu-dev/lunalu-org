@@ -18,9 +18,8 @@ export class SocialsComponent implements OnInit {
   ngOnInit() {
     const lang = this.route.snapshot.paramMap.get('lang');
     this.setLang(lang);
-    if (lang) {
-      window.localStorage.setItem('lang', lang);
-    }
+    // @ts-ignore
+    window.localStorage.setItem('lang', lang.toString());
   }
   // Old Link: https://only-fans.uk/LunaLu
   // New Old Link: https://only-fans.uk/lunaluplayz

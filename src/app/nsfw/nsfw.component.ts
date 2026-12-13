@@ -23,6 +23,8 @@ export class NsfwComponent {
   ngOnInit() {
     const lang = this.route.snapshot.paramMap.get('lang');
     this.setLang(lang);
+    // @ts-ignore
+    window.localStorage.setItem('lang', lang.toString());
   }
 
   links: { name: string, url: string }[] = [
