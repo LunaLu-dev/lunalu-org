@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import {RouterLink} from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import {ActivatedRoute, RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-main-menu',
@@ -9,6 +9,30 @@ import {RouterLink} from '@angular/router';
   templateUrl: './main-menu.component.html',
   styleUrl: './main-menu.component.css'
 })
-export class MainMenuComponent {
+export class MainMenuComponent implements OnInit {
+
+  btn_soc:string = "";
+  btn_pro:string = "";
+  langf:string = "";
+
+  constructor(private route: ActivatedRoute) { }
+
+  ngOnInit() {
+    const lang = this.route.snapshot.paramMap.get('lang');
+    this.setLang(lang);
+
+  }
+
+  async setLang(lang:any){
+
+    const trans = await fetch(`/lang/main-menu/${lang}.json`);
+    const data = await trans.json();
+
+    this.btn_soc = data[0];
+    this.btn_pro = data[1];
+
+
+
+  }
 
 }

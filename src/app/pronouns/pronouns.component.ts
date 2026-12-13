@@ -1,12 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {NgOptimizedImage} from '@angular/common';
-import Plausible from 'plausible-tracker'
-
-
-const {trackEvent} = Plausible({
-  domain: 'lunalu.org',
-  apiHost: 'https://analytics.lunalu.org'
-})
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'app-pronouns',
@@ -16,22 +10,47 @@ const {trackEvent} = Plausible({
   templateUrl: './pronouns.component.html',
   styleUrl: './pronouns.component.css'
 })
-export class PronounsComponent {
-  //time:string = "00:00:00";
+export class PronounsComponent implements OnInit{
   today:Date = new Date();
-  time: string = "";
-  // @ts-ignore
-  intervalId: ReturnType<typeof setInterval>;
+  time: string = "00:00:00 AM";
+  current_time:string = "";
+  current_age:string = "";
+  origin:string = "";
+  pronounce:string = "";
+  more_about_me:string = "";
+  spectrum:string = "";
+  attraction:string = "";
 
-  ngOnInit(): void {
-    this.intervalId = setInterval(() => {
+  constructor(private route: ActivatedRoute) { }
+
+  ngOnInit() {
+    const lang = this.route.snapshot.paramMap.get('lang');
+    this.setLang(lang);
+    if (lang) {
+      window.localStorage.setItem('lang', lang);
+    }
+    this.setTime();
+  }
+
+  setTime(): void {
+    setInterval(() => {
       this.today = new Date();
       this.time = this.today.toLocaleTimeString("en-US", {hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Europe/Stockholm"});
     }, 1000);
   }
 
-  ngOnDestroy(): void {
-    clearInterval(this.intervalId);
+  async setLang(lang:any){
+
+    const trans = await fetch(`/lang/pronouns/${lang}.json`);
+    const data = await trans.json();
+
+    this.current_time = data[0];
+    this.current_age = data[1];
+    this.origin = data[2];
+    this.pronounce = data[3];
+    this.more_about_me = data[4];
+    this.spectrum = data[5];
+    this.attraction = data[6];
   }
 
   links: {name: string, url: string}[] = [
@@ -50,17 +69,6 @@ export class PronounsComponent {
   ]
 
   linkClick(index: number) {
-
-    trackEvent(
-      'social_link_click',
-      {
-        props: {
-          item: this.links[index].name,
-          url: this.links[index].url,
-          src: "luna.org"
-        }
-      }
-    );
 
     window.open(this.links[index].url, '_blank');
   }

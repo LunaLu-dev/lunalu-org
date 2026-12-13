@@ -1,12 +1,6 @@
-import {Component} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {NgOptimizedImage} from '@angular/common';
-import Plausible from 'plausible-tracker'
-
-
-const {trackEvent} = Plausible({
-  domain: 'lunalu.org',
-  apiHost: 'https://analytics.lunalu.org'
-})
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-socials',
@@ -16,7 +10,18 @@ const {trackEvent} = Plausible({
   templateUrl: './socials.component.html',
   styleUrl: './socials.component.css'
 })
-export class SocialsComponent {
+
+export class SocialsComponent implements OnInit {
+
+  constructor(private route: ActivatedRoute) { }
+
+  ngOnInit() {
+    const lang = this.route.snapshot.paramMap.get('lang');
+    this.setLang(lang);
+    if (lang) {
+      window.localStorage.setItem('lang', lang);
+    }
+  }
   // Old Link: https://only-fans.uk/LunaLu
   // New Old Link: https://only-fans.uk/lunaluplayz
   links: { name: string, url: string }[] = [
@@ -90,35 +95,24 @@ export class SocialsComponent {
     }
   ]
 
+  async setLang(lang:any){
+
+    const trans = await fetch(`/lang/socials/${lang}.json`);
+    const data = await trans.json();
+
+    for(let i = 0; i < data.length; i++){
+      // @ts-ignore
+      document.getElementById(i).innerHTML = data[i];
+    }
+  }
+
 
   linkClick(index: number) {
-
-    trackEvent(
-      'social_link_click',
-      {
-        props: {
-          item: this.links[index].name,
-          url: this.links[index].url,
-          src: "luna.org"
-        }
-      }
-    );
 
     window.open(this.links[index].url, '_blank');
   }
 
   linkClick_fluxer(index: number) {
-
-    trackEvent(
-      'social_link_click',
-      {
-        props: {
-          item: this.links[index].name,
-          url: this.links[index].url,
-          src: "luna.org"
-        }
-      }
-    );
 
     navigator.clipboard.writeText("Luna_Lu#7009");
 

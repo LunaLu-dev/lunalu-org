@@ -1,11 +1,6 @@
 import { Component } from '@angular/core';
 import {NgOptimizedImage} from '@angular/common';
-import Plausible from 'plausible-tracker'
-
-const {trackEvent} = Plausible({
-  domain: 'lunalu.org',
-  apiHost: 'https://analytics.lunalu.org'
-})
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'app-nsfw',
@@ -18,6 +13,18 @@ const {trackEvent} = Plausible({
 
 })
 export class NsfwComponent {
+
+  btn_OF:string = "";
+  btn_BD:string = "";
+  btn_NW:string = "";
+
+  constructor(private route: ActivatedRoute) { }
+
+  ngOnInit() {
+    const lang = this.route.snapshot.paramMap.get('lang');
+    this.setLang(lang);
+  }
+
   links: { name: string, url: string }[] = [
     {
       name: 'Real OnlyFans',
@@ -34,17 +41,17 @@ export class NsfwComponent {
   ]
 
   linkClick(index:number){
-    trackEvent(
-      'nsfw_link_click',
-      {
-        props: {
-          item: this.links[index].name,
-          url: this.links[index].url,
-          src: "luna.org"
-        }
-      }
-    )
     window.open(this.links[index].url, '_blank');
+  }
+
+  async setLang(lang:any){
+
+    const trans = await fetch(`/lang/nsfw/${lang}.json`);
+    const data = await trans.json();
+
+    this.btn_OF = data[0];
+    this.btn_BD = data[1];
+    this.btn_NW = data[2];
   }
 
   protected readonly window = window;

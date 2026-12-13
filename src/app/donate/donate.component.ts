@@ -1,12 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {NgOptimizedImage} from '@angular/common';
-import Plausible from 'plausible-tracker'
+import { ActivatedRoute } from '@angular/router';
 
-
-const {trackEvent} = Plausible({
-  domain: 'lunalu.org',
-  apiHost: 'https://analytics.lunalu.org'
-})
 
 @Component({
   selector: 'app-donate',
@@ -16,7 +11,21 @@ const {trackEvent} = Plausible({
   templateUrl: './donate.component.html',
   styleUrl: './donate.component.css'
 })
-export class DonateComponent {
+export class DonateComponent implements OnInit {
+
+  btn_PP = "";
+  btn_RV = "";
+  btn_SW = "";
+  btn_WL = "";
+
+  constructor(private route: ActivatedRoute) { }
+
+  ngOnInit(): void {
+    const lang = this.route.snapshot.paramMap.get('lang');
+    this.setLang(lang);
+    // @ts-ignore
+    window.localStorage.setItem('lang', lang.toString());
+  }
   links: { name: string, url: string }[] = [
     {
       name: 'PayPal',
@@ -39,18 +48,18 @@ export class DonateComponent {
 
   linkClick(index: number) {
 
-    trackEvent(
-      'social_link_click',
-      {
-        props: {
-          item: this.links[index].name,
-          url: this.links[index].url,
-          src: "luna.org"
-        }
-      }
-    );
-
     window.open(this.links[index].url, '_blank');
+  }
+
+  async setLang(lang:any){
+
+    const trans = await fetch(`/lang/donate/${lang}.json`);
+    const data = await trans.json();
+
+    this.btn_PP = data[0];
+    this.btn_RV = data[1];
+    this.btn_SW = data[2];
+    this.btn_WL = data[3];
   }
 
   protected readonly window = window;
