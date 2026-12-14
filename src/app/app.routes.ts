@@ -16,5 +16,4 @@ export const routes: Routes = [
   { path: 'donate', redirectTo: '/en/donate' },
   { path: ':lang/donate', component: DonateComponent },
   { path: ':lang', component: MainMenuComponent, pathMatch: 'full' },
-  { path: '**', redirectTo: '/en' }
 ];
