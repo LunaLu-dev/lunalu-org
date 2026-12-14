@@ -41,7 +41,8 @@ export class SocialsComponent implements OnInit {
     if (lang && lang !== "" && lang !== null){
       window.localStorage.setItem('lang', lang.toString());
     }
-    if (lang == "" && lang == null && lang == undefined){
+
+    if (window.localStorage.getItem('lang') === "null"){
       window.localStorage.setItem('lang', "en");
       window.location.pathname = "/en/socials";
     }
