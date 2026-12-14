@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {NgOptimizedImage} from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'app-socials',
@@ -13,7 +13,27 @@ import { ActivatedRoute } from '@angular/router';
 
 export class SocialsComponent implements OnInit {
 
-  constructor(private route: ActivatedRoute) { }
+  OnlyFans = "";
+  Discord = "";
+  Twitch = "";
+  VRChat = "";
+  Reddit = "";
+  GitHub = "";
+  YouTube = "";
+  Twitter = "";
+  Planet_Minecraft = "";
+  Pinterest = "";
+  Wishlist = "";
+  Steam = "";
+  Spotify = "";
+  mal = "";
+  bsky = "";
+  Music = "";
+  Fluxer = "";
+  Email = "";
+
+  constructor(private route: ActivatedRoute) {
+  }
 
   ngOnInit() {
     const lang = this.route.snapshot.paramMap.get('lang');
@@ -21,6 +41,7 @@ export class SocialsComponent implements OnInit {
     // @ts-ignore
     window.localStorage.setItem('lang', lang.toString());
   }
+
   // Old Link: https://only-fans.uk/LunaLu
   // New Old Link: https://only-fans.uk/lunaluplayz
   links: { name: string, url: string }[] = [
@@ -94,15 +115,29 @@ export class SocialsComponent implements OnInit {
     }
   ]
 
-  async setLang(lang:any){
+  async setLang(lang: any) {
 
     const trans = await fetch(`/lang/socials/${lang}.json`);
     const data = await trans.json();
 
-    for(let i = 0; i < data.length; i++){
-      // @ts-ignore
-      document.getElementById(i).innerHTML = data[i];
-    }
+    this.OnlyFans = data[0];
+    this.Discord = data[1];
+    this.Twitch = data[2];
+    this.VRChat = data[3];
+    this.Reddit = data[4];
+    this.GitHub = data[5];
+    this.YouTube = data[6];
+    this.Twitter = data[7];
+    this.Planet_Minecraft = data[8];
+    this.Pinterest = data[9];
+    this.Wishlist = data[10];
+    this.Steam = data[11];
+    this.Spotify = data[12];
+    this.mal = data[13];
+    this.bsky = data[14];
+    this.Music = data[15];
+    this.Fluxer = data[16];
+    this.Email = data[17];
   }
 
 
