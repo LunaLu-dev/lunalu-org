@@ -20,9 +20,14 @@ export class MainMenuComponent implements OnInit {
   ngOnInit() {
     const lang = this.route.snapshot.paramMap.get('lang');
     this.setLang(lang);
-    if (lang){
+    if (lang && lang !== "" && lang !== null){
       this.langf = lang;
       window.localStorage.setItem('lang', lang.toString());
+    }
+    if (lang == "" && lang == null && lang == undefined){
+      window.localStorage.setItem('lang', "en");
+      this.langf = "en";
+      window.location.pathname = "/en";
     }
   }
 

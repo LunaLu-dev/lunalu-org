@@ -23,8 +23,13 @@ export class NsfwComponent {
   ngOnInit() {
     const lang = this.route.snapshot.paramMap.get('lang');
     this.setLang(lang);
-    // @ts-ignore
-    window.localStorage.setItem('lang', lang.toString());
+    if (lang && lang !== "" && lang !== null){
+      window.localStorage.setItem('lang', lang.toString());
+    }
+    if (lang == "" && lang == null && lang == undefined){
+      window.localStorage.setItem('lang', "en");
+      window.location.pathname = "/en/nsfw";
+    }
   }
 
   links: { name: string, url: string }[] = [

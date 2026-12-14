@@ -15,7 +15,6 @@ export class FooterComponent implements OnInit {
 
   ngOnInit() {
     this.setLang();
-    console.log("Footer Update");
   }
 
   async setLang() {
