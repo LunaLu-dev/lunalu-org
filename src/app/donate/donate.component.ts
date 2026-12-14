@@ -23,7 +23,7 @@ export class DonateComponent implements OnInit {
   ngOnInit(): void {
     const lang = this.route.snapshot.paramMap.get('lang');
     this.setLang(lang);
-    if (lang && lang !== "" && lang !== null){
+    if (lang){
       window.localStorage.setItem('lang', lang.toString());
     }
 
